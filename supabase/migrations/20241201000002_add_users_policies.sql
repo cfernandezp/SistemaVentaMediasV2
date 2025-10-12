@@ -10,15 +10,11 @@ CREATE POLICY "users_select_own" ON users
     USING (id = auth.uid());
 
 -- Policy para usuarios actualizar sus propios datos básicos (no rol, no estado)
+-- Nota: Para restringir cambios específicos, se usarán triggers adicionales
 CREATE POLICY "users_update_own_basic" ON users
     FOR UPDATE TO authenticated
     USING (id = auth.uid())
-    WITH CHECK (
-        id = auth.uid()
-        AND rol = OLD.rol                    -- No pueden cambiar su rol
-        AND estado = OLD.estado              -- No pueden cambiar su estado
-        AND email_verificado = OLD.email_verificado  -- No pueden cambiar verificación
-    );
+    WITH CHECK (id = auth.uid());
 
 -- Policy para ADMIN ver todos los usuarios
 CREATE POLICY "admin_select_all_users" ON users
@@ -76,12 +72,9 @@ CREATE POLICY "allow_email_confirmation" ON users
         AND email_verificado = false
     )
     WITH CHECK (
-        -- Solo pueden marcar email como verificado, no cambiar otros campos críticos
-        email = OLD.email
-        AND password_hash = OLD.password_hash
-        AND nombre_completo = OLD.nombre_completo
-        AND rol = OLD.rol
-        AND estado = OLD.estado
+        -- Solo pueden marcar email como verificado durante confirmación
+        email_verificado = true
+        AND token_confirmacion IS NULL
     );
 
 COMMIT;

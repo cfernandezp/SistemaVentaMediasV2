@@ -54,7 +54,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
   Color get _backgroundColor {
     switch (_currentState) {
       case ButtonState.disabled:
-        return DesignColors.primary.withOpacity(0.3);
+        return DesignColors.primary.withValues(alpha: 0.3);
       case ButtonState.pressed:
         return DesignColors.primaryPressed;
       case ButtonState.loading:
@@ -67,7 +67,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
   Color get _textColor {
     switch (_currentState) {
       case ButtonState.disabled:
-        return DesignColors.textOnPrimary.withOpacity(0.7);
+        return DesignColors.textOnPrimary.withValues(alpha: 0.7);
       default:
         return DesignColors.textOnPrimary;
     }

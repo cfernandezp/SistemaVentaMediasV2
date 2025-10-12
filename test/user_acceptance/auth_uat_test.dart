@@ -30,7 +30,7 @@ void main() {
         final startTime = DateTime.now();
 
         // Simular ambiente de tienda real
-        await simulateStoreEnvironment(
+        simulateStoreEnvironment(
           noiseLevel: NoiseLevel.high,
           lightingCondition: LightingCondition.fluorescent,
           stressLevel: StressLevel.high, // Hora pico
@@ -88,7 +88,7 @@ void main() {
         await app.main();
         await tester.pumpAndSettle();
 
-        await simulateStoreEnvironment(
+        simulateStoreEnvironment(
           noiseLevel: NoiseLevel.medium,
           lightingCondition: LightingCondition.natural,
           stressLevel: StressLevel.medium,
@@ -171,7 +171,7 @@ void main() {
         await app.main();
         await tester.pumpAndSettle();
 
-        await simulateStoreEnvironment(
+        simulateStoreEnvironment(
           noiseLevel: NoiseLevel.low, // Tienda cerrada
           lightingCondition: LightingCondition.artificial,
           stressLevel: StressLevel.low,
@@ -269,7 +269,7 @@ void main() {
         await app.main();
         await tester.pumpAndSettle();
 
-        await simulateDeviceConditions(
+        simulateDeviceConditions(
           batteryLevel: BatteryLevel.low,
           performanceMode: PerformanceMode.powerSaving,
           thermalState: ThermalState.cool,
@@ -315,7 +315,7 @@ void main() {
         await app.main();
         await tester.pumpAndSettle();
 
-        await simulateStoreEnvironment(
+        simulateStoreEnvironment(
           noiseLevel: NoiseLevel.medium,
           lightingCondition: LightingCondition.bright,
           stressLevel: StressLevel.low,
@@ -353,7 +353,7 @@ void main() {
         await app.main();
         await tester.pumpAndSettle();
 
-        await simulateStoreEnvironment(
+        simulateStoreEnvironment(
           noiseLevel: NoiseLevel.high,
           lightingCondition: LightingCondition.fluorescent,
           stressLevel: StressLevel.medium,
@@ -484,7 +484,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Simular zoom de 150% (configuración común)
-        await simulateAccessibilitySettings(
+        simulateAccessibilitySettings(
           fontScale: 1.5,
           highContrast: true,
           screenReaderEnabled: false,
@@ -658,19 +658,19 @@ Future<void> cleanupUATData() async {
   print('🧹 Limpiando datos de UAT...');
 }
 
-Future<void> simulateStoreEnvironment({
+void simulateStoreEnvironment({
   required NoiseLevel noiseLevel,
   required LightingCondition lightingCondition,
   required StressLevel stressLevel,
-}) async {
+}) {
   print('🏪 Simulando ambiente: Ruido=$noiseLevel, Luz=$lightingCondition, Estrés=$stressLevel');
 }
 
-Future<void> simulateDeviceConditions({
+void simulateDeviceConditions({
   required BatteryLevel batteryLevel,
   required PerformanceMode performanceMode,
   required ThermalState thermalState,
-}) async {
+}) {
   print('📱 Simulando dispositivo: Batería=$batteryLevel, Performance=$performanceMode');
 }
 
@@ -684,11 +684,11 @@ Future<void> simulatePhoneCall({required Duration duration}) async {
   await Future.delayed(duration);
 }
 
-Future<void> simulateAccessibilitySettings({
+void simulateAccessibilitySettings({
   required double fontScale,
   required bool highContrast,
   required bool screenReaderEnabled,
-}) async {
+}) {
   print('♿ Simulando accesibilidad: Zoom=${fontScale}x, Alto Contraste=$highContrast');
 }
 
@@ -699,7 +699,7 @@ Future<double> measureUserSatisfaction({
 }) async {
   // Fórmula de satisfacción basada en métricas UX
   double timeFactor = taskCompletionTime < 3 ? 5.0 : (10 - taskCompletionTime) / 2;
-  double errorFactor = errorsEncountered == 0 ? 5.0 : (5 - errorsEncountered).clamp(1, 5);
+  double errorFactor = errorsEncountered == 0 ? 5.0 : (5 - errorsEncountered).toDouble().clamp(1, 5);
   double accessFactor = featureAccessibility.toDouble();
 
   return (timeFactor + errorFactor + accessFactor) / 3;

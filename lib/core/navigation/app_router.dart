@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
@@ -8,8 +7,6 @@ import '../../features/dashboard/presentation/pages/admin_dashboard.dart';
 import '../../features/dashboard/presentation/pages/gerente_dashboard.dart';
 import '../../features/dashboard/presentation/pages/vendedor_dashboard.dart';
 import '../../features/auth/domain/entities/user.dart';
-import 'auth_guard.dart';
-import 'role_guard.dart';
 
 /// Router principal de la aplicación con navegación protegida
 /// Implementa navegación por roles según CA-003 de HU-002
@@ -375,8 +372,8 @@ class AppRouter {
   static void _returnToDashboard(AuthBloc authBloc) {
     final authState = authBloc.state;
     if (authState is AuthAuthenticated) {
-      final dashboardRoute = _getDashboardForRole(authState.user.rol);
       // Se necesitaría el context aquí, por simplicidad se maneja en el widget
+      // final dashboardRoute = _getDashboardForRole(authState.user.rol);
     }
   }
 }

@@ -21,17 +21,7 @@ BEGIN
     END IF;
 END $$;
 
--- Verificar que no existe ya un admin
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM users WHERE rol = 'ADMIN') THEN
-        RAISE NOTICE 'Ya existe un administrador en el sistema. Script cancelado.';
-        ROLLBACK;
-        RETURN;
-    END IF;
-END $$;
-
--- Crear administrador inicial
+-- Crear administrador inicial solo si no existe
 INSERT INTO users (
     id,
     email,
@@ -44,7 +34,8 @@ INSERT INTO users (
     token_expiracion,
     created_at,
     updated_at
-) VALUES (
+)
+SELECT
     gen_random_uuid(),
     'admin@admin.com',
     -- Hash SHA-256 de "AdminPass123!" (cambiar en producción)
@@ -57,7 +48,7 @@ INSERT INTO users (
     NULL,
     NOW(),
     NOW()
-);
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE rol = 'ADMIN');
 
 -- Verificar que se creó correctamente
 DO $$
